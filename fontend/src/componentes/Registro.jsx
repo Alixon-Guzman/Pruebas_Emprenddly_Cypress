@@ -8,9 +8,11 @@ export default function Register() {
   const [form, setForm] = useState({
     nombre: "",
     email: "",
-    contrasena: "",
+    contrasena:"",
     rol: "",
   });
+ 
+ 
   const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
@@ -31,7 +33,9 @@ const handleSubmit = async (e) => {
     const response = await axios.post("http://localhost:4000/api/users/register", {
       nombre: form.nombre,
       email: form.email,        // 👈 ahora sí coincide
-      contrasena: form.password, // 👈 ahora sí coincide
+      contrasena: form.contrasena, // 👈 ahora sí coincide
+      rol: form.rol,
+      estado: "Activo", 
     });
 
     console.log("Usuario registrado:", response.data);
@@ -64,8 +68,8 @@ const handleSubmit = async (e) => {
 
           <input
             type="email"
-            name="correo"
-            value={form.correo}
+            name="email"
+            value={form.email}
             onChange={handleChange}
             placeholder=" Correo"
             required
@@ -74,8 +78,8 @@ const handleSubmit = async (e) => {
           <div className="input-group">
             <input
               type={showPassword ? "text" : "password"}
-              name="password"
-              value={form.password}
+              name="contrasena"
+              value={form.contrasena}
               onChange={handleChange}
               placeholder=" Contraseña"
               required
